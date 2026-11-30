@@ -1,0 +1,19 @@
+<section>
+
+    <h1><%= titulo %></h1>
+
+    <p>Reservá una sala de estudio para el turno que necesites: mañana, tarde o noche.</p>
+
+    <p>Podés ver todas las reservas cargadas, consultar el detalle de cada una o, con una cuenta, sumar una nueva desde el formulario.
+        Las reservas se guardan en MongoDB, así que se conservan cuando se reinicia el servidor.</p>
+
+    <p class="acciones">
+        <a class="boton" href="/reservas">Ver reservas</a>
+        <% if (usuario) { %>
+            <a class="boton secundario" href="/reservas/nueva">Nueva reserva</a>
+        <% } else { %>
+            <a class="boton secundario" href="/auth/login">Ingresar</a>
+        <% } %>
+    </p>
+
+</section>

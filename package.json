@@ -1,0 +1,33 @@
+{
+  "name": "tp-14-salas-sesiones-mongodb",
+  "version": "1.0.0",
+  "description": "Reservas de salas con registro, inicio y cierre de sesión y escrituras protegidas (MongoDB)",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "start:local": "node --env-file=.env src/index.js",
+    "format": "prettier --write src scripts",
+    "format:check": "prettier --check src scripts",
+    "lint": "eslint src scripts",
+    "check": "npm run format:check && npm run lint",
+    "crear": "node --env-file=.env scripts/crear-reserva.js",
+    "comprobar": "node --env-file=.env scripts/comprobar-conexion.js",
+    "listar": "node --env-file=.env scripts/listar-reservas.js"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "connect-mongo": "5.1.0",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "1.18.2",
+    "mongoose": "^9.11.4",
+    "morgan": "^1.12.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.12.0",
+    "prettier": "^3.9.10"
+  }
+}

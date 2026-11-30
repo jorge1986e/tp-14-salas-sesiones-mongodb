@@ -1,0 +1,22 @@
+<header class="encabezado">
+
+    <a href="/" class="logo">
+        <img src="/img/sala-icono.svg" alt="Salas de estudio - ir al inicio" width="48" height="48">
+        <span>Salas de estudio</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+        <a href="/reservas">Reservas</a>
+        <% if (usuario) { %>
+            <a href="/reservas/nueva">Nueva reserva</a>
+            <span class="sesion">Sesión: <strong><%= usuario.email %></strong></span>
+            <form class="salir" action="/auth/salir" method="post">
+                <button type="submit" class="boton secundario">Salir</button>
+            </form>
+        <% } else { %>
+            <a href="/auth/login">Ingresar</a>
+            <a href="/auth/registro">Crear cuenta</a>
+        <% } %>
+    </nav>
+
+</header>

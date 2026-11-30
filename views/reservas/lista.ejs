@@ -1,0 +1,88 @@
+<section>
+
+    <p class="seccion"><%= seccion %></p>
+    <h1><%= titulo %></h1>
+
+    <% if (usuario) { %>
+        <p><a class="boton" href="/reservas/nueva">Nueva reserva</a></p>
+    <% } else { %>
+        <p>Podés consultar las reservas sin cuenta. Para crear, editar o eliminar, <a href="/auth/login">ingresá</a>.</p>
+    <% } %>
+
+    <%# Formulario GET: no envía "pagina", así cada búsqueda nueva vuelve a la página 1. %>
+    <form class="busqueda" action="/reservas" method="get">
+
+        <label for="q">Estudiante (fragmento)</label>
+        <input id="q" name="q" type="text" maxlength="60" value="<%= criterios.q %>">
+
+        <label for="sala">Sala (nombre exacto)</label>
+        <input id="sala" name="sala" type="text" maxlength="80" list="salas-sugeridas" value="<%= criterios.sala %>">
+        <datalist id="salas-sugeridas">
+            <% salasPermitidas.forEach((sala) => { %>
+                <option value="<%= sala %>"></option>
+            <% }) %>
+        </datalist>
+
+        <label for="orden">Orden</label>
+        <select id="orden" name="orden">
+            <option value="estudiante" <%= criterios.orden === "estudiante" ? "selected" : "" %>>Estudiante</option>
+            <option value="personas-asc" <%= criterios.orden === "personas-asc" ? "selected" : "" %>>Personas (menor a mayor)</option>
+            <option value="personas-desc" <%= criterios.orden === "personas-desc" ? "selected" : "" %>>Personas (mayor a menor)</option>
+        </select>
+
+        <label for="limite">Resultados por página</label>
+        <select id="limite" name="limite">
+            <% [1, 2, 5, 10, 20].forEach((opcion) => { %>
+                <option value="<%= opcion %>" <%= criterios.limite === opcion ? "selected" : "" %>><%= opcion %></option>
+            <% }) %>
+        </select>
+
+        <p class="acciones">
+            <button type="submit" class="boton">Buscar</button>
+            <a class="boton secundario" href="/reservas">Limpiar</a>
+        </p>
+
+    </form>
+
+    <% if (resultado.total === 0) { %>
+
+        <p role="status">No hay coincidencias.</p>
+        <p><a href="/reservas">Limpiar criterios</a></p>
+
+    <% } else if (fueraDeResultados) { %>
+
+        <p role="status">La página <%= resultado.pagina %> está fuera de resultados: hay <%= resultado.total %> coincidencias en <%= resultado.paginas %> páginas.</p>
+        <p><a href="<%= enlacePrimera %>">Ir a la primera página</a></p>
+
+    <% } else { %>
+
+        <p role="status"><%= resultado.total %> coincidencias. Página <%= resultado.pagina %> de <%= resultado.paginas %>.</p>
+
+        <div class="tarjetas">
+            <% reservas.forEach((reserva) => { %>
+
+                <article class="tarjeta">
+                    <h2><%= reserva.sala %></h2>
+                    <p><%= reserva.fecha %> - Turno <%= reserva.turno %></p>
+                    <p>A nombre de <%= reserva.estudiante %></p>
+                    <p><%= reserva.personas %> personas</p>
+                    <p><a href="/reservas/<%= reserva.id %>">Ver detalle</a></p>
+                </article>
+
+            <% }) %>
+        </div>
+
+        <% if (enlaceAnterior || enlaceSiguiente) { %>
+            <nav class="paginacion" aria-label="Paginación">
+                <% if (enlaceAnterior) { %>
+                    <a class="boton secundario" href="<%= enlaceAnterior %>">Anterior</a>
+                <% } %>
+                <% if (enlaceSiguiente) { %>
+                    <a class="boton secundario" href="<%= enlaceSiguiente %>">Siguiente</a>
+                <% } %>
+            </nav>
+        <% } %>
+
+    <% } %>
+
+</section>

@@ -1,0 +1,44 @@
+<section>
+
+    <h1><%= titulo %></h1>
+
+    <% if (confirmacion) { %>
+
+        <div role="status" class="confirmacion">
+            <p>La cuenta <strong><%= confirmacion %></strong> se creó correctamente.</p>
+            <p>El registro no inicia sesión: ingresá con tu email y tu clave.</p>
+        </div>
+
+        <p class="acciones"><a class="boton" href="/auth/login">Ir a ingresar</a></p>
+
+    <% } else { %>
+
+        <% if (errores.length > 0) { %>
+            <div role="alert" class="error">
+                <p>No se pudo crear la cuenta:</p>
+                <ul>
+                    <% errores.forEach((error) => { %>
+                        <li><%= error %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+
+        <%# novalidate: la validación que cuenta es la del servidor. La clave nunca se vuelve a mostrar. %>
+        <form action="/auth/registro" method="post" novalidate>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" value="<%= valores.email ?? '' %>" required>
+
+            <label for="clave">Clave (mínimo 12 caracteres, máximo 72 bytes)</label>
+            <input type="password" id="clave" name="clave" autocomplete="new-password" required>
+
+            <button type="submit" class="boton">Crear cuenta</button>
+
+        </form>
+
+        <p>¿Ya tenés cuenta? <a href="/auth/login">Ingresar</a></p>
+
+    <% } %>
+
+</section>
